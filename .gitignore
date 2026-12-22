@@ -1,0 +1,20 @@
+.lian/
+*.sqlite*
+*.pem
+*.log
+__pycache__/
+.lian-console/
+.lian-pilot/
+# Local federation onboarding and mailbox handoff artifacts
+*.card
+*.dir
+*.mail
+*.ack
+bay.after
+.lian-preview/
+
+.lian-ecosystem/
+*.route
+lian-contacts.json
+
+/clients/go/lian-terminal

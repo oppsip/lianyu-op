@@ -1,0 +1,20 @@
+{
+  "name": "lianyu-op",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "console": "node --disable-warning=ExperimentalWarning tools/console.mjs",
+    "start": "node --disable-warning=ExperimentalWarning main.js",
+    "test": "node --disable-warning=ExperimentalWarning test/network.test.js && node --disable-warning=ExperimentalWarning test/federation.test.js && node --disable-warning=ExperimentalWarning test/preview.test.js && node --disable-warning=ExperimentalWarning test/ecosystem.test.js && node --disable-warning=ExperimentalWarning test/model.test.js",
+    "pilot": "node --disable-warning=ExperimentalWarning tools/pilot.mjs",
+    "preview": "node --disable-warning=ExperimentalWarning tools/pilot.mjs preview",
+    "ecosystem": "node --disable-warning=ExperimentalWarning tools/ecosystem.mjs",
+    "test:python": "python3 -B test/python-client.py",
+    "test:go": "node --disable-warning=ExperimentalWarning test/go-client.mjs",
+    "test:peers": "node --disable-warning=ExperimentalWarning test/peers.test.js",
+    "test:interop": "npm run test:go && npm run test:python && npm run test:peers && npm run ecosystem"
+  }
+}

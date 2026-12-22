@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 85% 0, #d6efe6, transparent 60%), #f3f7f6;
+  color: #183635;
+  font:
+    15px/1.65 system-ui,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+main {
+  width: min(92vw, 430px);
+  padding: 24px 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 0 6px 18px;
+}
+header svg {
+  width: 29px;
+  stroke: #167460;
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+}
+header span {
+  margin-left: auto;
+  font-weight: 500;
+  font-size: 14px;
+}
+article {
+  overflow: hidden;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 16px 60px #173d3612;
+  border: 1px solid #e1ebe6;
+}
+.landscape svg {
+  width: 100%;
+  height: 146px;
+  display: block;
+}
+section {
+  position: relative;
+  margin: -41px 30px 0;
+  overflow-wrap: anywhere;
+}
+#avatar {
+  width: 82px;
+  height: 82px;
+  border: 5px solid white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #d7f3e7;
+  color: #156c59;
+  font-size: 23px;
+  font-weight: 600;
+}
+h1 {
+  font-size: 26px;
+  margin: 8px 0 0;
+}
+footer,
+small,
+.note,
+#status {
+  color: #647d78;
+  font-size: 13px;
+}
+strong {
+  font-size: 13px;
+  color: #11675b;
+  background: #edf8f3;
+  padding: 6px 11px;
+  border-radius: 20px;
+}
+.address {
+  margin: 22px 0 17px;
+  padding-top: 16px;
+  border-top: 1px solid #e6efea;
+}
+code {
+  display: block;
+  line-height: 1.55;
+  margin-top: 5px;
+  font-size: 13px;
+}
+button {
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: #087967;
+  font-size: 15px;
+  font-weight: 600;
+  width: 100%;
+  padding: 14px;
+  cursor: pointer;
+}
+button:hover {
+  background: #086654;
+}
+textarea {
+  width: 100%;
+  height: 76px;
+  margin-top: 10px;
+}
+footer,
+#status {
+  text-align: center;
+  padding: 16px 20px;
+}
+#status {
+  background: #f8fbfa;
+  margin: 20px 0 0;
+}

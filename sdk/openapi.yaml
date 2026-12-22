@@ -1,0 +1,166 @@
+openapi: 3.1.0
+info:
+  title: 连屿个人节点第三方应用接口
+  version: 1.0.0
+  description: 限邀请制个人节点。每项授权绑定单一应用、联系人和联系关系。时间戳为 Unix 毫秒。
+servers:
+  - url: http://127.0.0.1:{port}/client/v1
+    variables:
+      port:
+        default: "9012"
+security:
+  - applicationToken: []
+paths:
+  /session:
+    get:
+      operationId: session
+      summary: 获取当前授权和双方公开身份
+      responses:
+        "200":
+          description: 授权有效
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [version, application, expires, scopes, self, peer]
+                properties:
+                  version: {const: 1}
+                  application: {type: string}
+                  expires: {type: integer}
+                  scopes:
+                    type: array
+                    items: {enum: ["chat:read", "chat:send", "invite:read", "invite:send"]}
+                  self: {$ref: '#/components/schemas/Identity'}
+                  peer: {$ref: '#/components/schemas/Identity'}
+        default: {$ref: '#/components/responses/Error'}
+  /events:
+    post:
+      operationId: events
+      summary: 读取授权后记录的私聊或预约邀请
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                after: {type: integer, minimum: 0, default: 0}
+      responses:
+        "200":
+          description: 当前授权内的增量事件，下一页使用 next
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, next, more]
+                properties:
+                  items:
+                    type: array
+                    maxItems: 100
+                    items: {$ref: '#/components/schemas/Event'}
+                  next: {type: integer}
+                  more: {type: boolean}
+        default: {$ref: '#/components/responses/Error'}
+  /send:
+    post:
+      operationId: send
+      summary: 排队发送带应用标识的私信或预约邀请
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [requestId, type, text]
+              properties:
+                requestId: {$ref: '#/components/schemas/RequestId'}
+                type: {enum: [chat, invite]}
+                text: {type: string, minLength: 1, description: 私信和预约分别限定 1500 和 80 个 UTF-16 码元，含应用标识}
+                slot: {$ref: '#/components/schemas/Slot'}
+              if:
+                properties: {type: {const: invite}}
+              then:
+                required: [slot]
+              else:
+                not: {required: [slot]}
+      responses:
+        "200":
+          description: 新请求已入队，重试返回原 ID
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, duplicate]
+                properties:
+                  id: {type: string, format: uuid}
+                  duplicate: {type: boolean}
+        default: {$ref: '#/components/responses/Error'}
+  /status:
+    post:
+      operationId: status
+      summary: 查询本授权发起的一次投递
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [requestId]
+              properties:
+                requestId: {$ref: '#/components/schemas/RequestId'}
+      responses:
+        "200":
+          description: sent 代表信箱已接收
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, status]
+                properties:
+                  id: {type: string, format: uuid}
+                  status: {enum: [queued, sent, failed]}
+        default: {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    applicationToken:
+      type: http
+      scheme: bearer
+      bearerFormat: LianAppToken
+  responses:
+    Error:
+      description: 参数错误、凭证无效、越权、找不到、冲突、限流或内部错误
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: {type: string}
+  schemas:
+    Identity:
+      type: object
+      required: [id, name, address]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        address: {type: string, pattern: '^lian:[a-f0-9]{64}$'}
+    RequestId:
+      type: string
+      pattern: '^[A-Za-z0-9_-]{1,80}$'
+    Slot:
+      type: string
+      description: 北京时间，30 分钟
+      pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:(00|30)$'
+    Event:
+      type: object
+      required: [id, type, from, to, at, text, status]
+      properties:
+        id: {type: string, format: uuid}
+        type: {enum: [chat, invite]}
+        from: {type: string}
+        to: {type: string}
+        at: {type: integer}
+        text: {type: string}
+        slot: {$ref: '#/components/schemas/Slot'}
+        status: {enum: [queued, received, sent, failed]}

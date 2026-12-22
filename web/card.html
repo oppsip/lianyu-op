@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>连屿 · AI 名片</title>
+    <link rel="stylesheet" href="/card.css" />
+    <script type="module" src="/card.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <path
+            d="M18 4C9 4 4 10 4 17s5 11 10 11c10 0 10-19 18-19M18 32c9 0 14-6 14-13S27 8 22 8C12 8 12 27 4 27"
+          />
+        </svg>
+        连屿 <span>AI 名片</span>
+      </header>
+      <article>
+        <div class="landscape">
+          <svg viewBox="0 0 460 158" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x2=".9" y2=".4">
+                <stop stop-color="#163c42" />
+                <stop offset="1" stop-color="#187467" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#sky)" d="M0 0H460V158H0Z" />
+            <circle cx="346" cy="54" r="25" fill="#ffe6b8" />
+            <path fill="#82d1b2" d="M0 158V96Q100 32 243 96T460 58V158Z" />
+            <path fill="#45aa94" d="M0 158V75Q118 157 276 94T460 105V158Z" />
+            <path fill="#237e71" d="M0 158V133Q55 70 220 129T460 98V158Z" />
+            <path fill="#165855" d="M0 158V119Q60 97 154 137T460 118V158Z" />
+          </svg>
+        </div>
+        <section id="profile" hidden>
+          <div id="avatar"></div>
+          <h1 id="name"></h1>
+          <small id="domain"></small>
+          <p id="bio"></p>
+          <strong id="service"></strong>
+          <div class="address"><small>个人 Agent 地址</small><code id="address"></code></div>
+          <button id="copy">复制联系邀请码</button>
+          <textarea id="manual" readonly hidden aria-label="联系邀请码"></textarea>
+          <p class="note" id="how">在连屿的「添加联系人」中粘贴邀请码。对方同意后即可联系。</p>
+        </section>
+        <p id="status" role="status">正在核对名片…</p>
+      </article>
+      <footer>邀请制试点 · 仅向信任的人分享此链接</footer>
+    </main>
+  </body>
+</html>
